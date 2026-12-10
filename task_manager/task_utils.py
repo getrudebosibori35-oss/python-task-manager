@@ -5,21 +5,13 @@ from .validation import (
     validate_due_date
 )
 
-# Store tasks in a list
 tasks = []
 
 
-# Add a new task
 def add_task(title, description, due_date):
-
-    if not validate_task_title(title):
-        return
-
-    if not validate_task_description(description):
-        return
-
-    if not validate_due_date(due_date):
-        return
+    validate_task_title(title)
+    validate_task_description(description)
+    validate_due_date(due_date)
 
     task = {
         "title": title.strip(),
@@ -29,33 +21,30 @@ def add_task(title, description, due_date):
     }
 
     tasks.append(task)
-
     print("Task added successfully!")
+    return task
 
 
-# Mark a task as complete
 def mark_task_as_complete(title):
-
     for task in tasks:
-        if task["title"].lower() == title.lower():
+        if task["title"].lower() == title.strip().lower():
             task["completed"] = True
             print("Task marked as complete!")
-            return
+            return True
 
     print("Task not found.")
+    return False
 
 
-# View pending tasks
 def view_pending_tasks():
-
     pending_tasks = [
         task for task in tasks
         if not task["completed"]
     ]
 
-    if not pending_tasks:
+    if len(pending_tasks) == 0:
         print("There are no pending tasks.")
-        return
+        return pending_tasks
 
     print("\n--- PENDING TASKS ---")
 
@@ -64,15 +53,15 @@ def view_pending_tasks():
         print(f"Description: {task['description']}")
         print(f"Due Date: {task['due_date']}")
 
+    return pending_tasks
 
-# Calculate progress
+
 def calculate_progress():
-
     total_tasks = len(tasks)
 
-    if total_tasks == 0:
+    if len(tasks) == 0:
         print("No tasks available.")
-        return
+        return 0
 
     completed_tasks = sum(
         1 for task in tasks if task["completed"]
@@ -87,3 +76,6 @@ def calculate_progress():
     print(f"Completed tasks: {completed_tasks}")
     print(f"Pending tasks: {pending_tasks}")
     print(f"Progress: {progress:.2f}%")
+
+    return progress
+

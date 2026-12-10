@@ -28,7 +28,12 @@ def main():
             description = input("Enter task description: ")
             due_date = input("Enter due date (YYYY-MM-DD): ")
 
-            add_task(title, description, due_date)
+            try:
+                add_task(title, description, due_date)
+            except ValueError as error:
+                print(f"Error: {error}")
+
+
 
         elif choice == "2":
 
